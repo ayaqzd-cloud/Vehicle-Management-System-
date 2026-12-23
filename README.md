@@ -33,13 +33,12 @@ java Main
 
 ## D. Screenshots
 
-<img width="1560" height="741" alt="image" src="https://github.com/user-attachments/assets/36b3a826-d199-477e-b1e0-d284231f0731" />
+<img width="1560" height="741" alt="Program output" src="docs/screenshots/output.png" />
+
 
 ## E. Reflection
 
-## E. Reflection
+Inheritance simplified the project because shared fields (`brand`, `year`), constructor chaining with `super`, and base output lived in `Vehicle` instead of being repeated in `Car`, `Motorcycle`, and `Truck`. Method overriding let each subclass customize `startEngine()`, `stopEngine()`, and `displayInfo()` while still working uniformly inside a single `Vehicle[]` array.
 
-Inheritance made the design much cleaner because common state and behavior (`brand`, `year`, constructor chaining with `super`, and basic info printing) lived in one abstract `Vehicle` class instead of being copied across `Car`, `Motorcycle`, and `Truck`. Method overriding then let each subclass customize `startEngine()`, `stopEngine()`, and `displayInfo()` with vehicle-specific details while still letting `Main` treat all of them uniformly inside a single `Vehicle[]` loop.
-
-The main challenge was keeping track of `protected` and default (package-private) access modifiers when splitting classes into separate files and wiring up the `Driver` association. It was easy to mix up where a field is visible—especially with bidirectional links between `Vehicle` and `Driver`—so I leaned on explicit `null` checks and encapsulation habits to avoid `NullPointerException`s and accidental state bugs.
+The main challenge was keeping `protected` and default (package-private) access clear when splitting classes across files and linking `Vehicle` with `Driver`. Adding `null` checks before printing driver info prevented crashes when a vehicle had no driver assigned.
 
